@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>London Delivery | Coming Soon</title>
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   GLOBAL STYLE
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Cairo',sans-serif;
+
+  height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  color:#fff;
+
+  background: linear-gradient(135deg,#0f172a,#1e293b,#000);
+
+  overflow:hidden;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+  text-align:center;
+  padding:40px 20px;
+}
+
+/* TITLE */
+
+h1{
+  font-size:42px;
+  margin-bottom:10px;
+}
+
+/* SUBTITLE */
+
+p{
+  font-size:18px;
+  opacity:0.8;
+  margin-bottom:30px;
+}
+
+/* COUNTDOWN */
+
+.countdown{
+  display:flex;
+  gap:15px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.box{
+  background:rgba(255,255,255,0.1);
+  padding:20px;
+  border-radius:15px;
+  min-width:80px;
+}
+
+.box span{
+  font-size:30px;
+  font-weight:bold;
+}
+
+small{
+  display:block;
+  margin-top:5px;
+  opacity:0.8;
+}
+
+/* BUTTON */
+
+button{
+  margin-top:25px;
+  padding:10px 20px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1 id="title">لندن للتوصيل</h1>
+
+  <p id="subtitle">قريباً... نحن نعمل على إطلاق الموقع</p>
+
+  <div class="countdown">
+
+    <div class="box">
+      <span id="days">00</span>
+      <small>يوم</small>
+    </div>
+
+    <div class="box">
+      <span id="hours">00</span>
+      <small>ساعة</small>
+    </div>
+
+    <div class="box">
+      <span id="minutes">00</span>
+      <small>دقيقة</small>
+    </div>
+
+    <div class="box">
+      <span id="seconds">00</span>
+      <small>ثانية</small>
+    </div>
+
+  </div>
+
+  <button id="langBtn">EN</button>
+
+</div>
+
+<script>
+
+// =====================
+// COUNTDOWN
+// =====================
+
+const launchDate = new Date("2026-12-31T00:00:00").getTime();
+
+const days = document.getElementById("days");
+const hours = document.getElementById("hours");
+const minutes = document.getElementById("minutes");
+const seconds = document.getElementById("seconds");
+
+function update(){
+
+  const now = new Date().getTime();
+  const diff = launchDate - now;
+
+  if(diff <= 0){
+    days.textContent = hours.textContent = minutes.textContent = seconds.textContent = "00";
+    document.getElementById("subtitle").innerHTML = "تم إطلاق الموقع 🎉";
+    return;
+  }
+
+  days.textContent = Math.floor(diff / (1000*60*60*24));
+  hours.textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  minutes.textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+  seconds.textContent = Math.floor((diff % (1000*60)) / 1000);
+
+}
+
+setInterval(update,1000);
+update();
+
+
+// =====================
+// LANGUAGE TOGGLE
+// =====================
+
+let arabic = true;
+
+document.getElementById("langBtn").addEventListener("click",()=>{
+
+  if(arabic){
+
+    document.documentElement.lang = "en";
+    document.getElementById("title").innerHTML = "London Delivery";
+    document.getElementById("subtitle").innerHTML = "Coming Soon... We are preparing something amazing.";
+    document.getElementById("langBtn").innerHTML = "AR";
+
+  }else{
+
+    document.documentElement.lang = "ar";
+    document.getElementById("title").innerHTML = "لندن للتوصيل";
+    document.getElementById("subtitle").innerHTML = "قريباً... نحن نعمل على إطلاق الموقع";
+    document.getElementById("langBtn").innerHTML = "EN";
+
+  }
+
+  arabic = !arabic;
+
+});
+
+</script>
+
+</body>
+</html>
